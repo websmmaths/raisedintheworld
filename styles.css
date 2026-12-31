@@ -250,7 +250,7 @@ button.btn:disabled {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
-  margin-top: 1.85rem;
+  margin-top: 1.1rem;
   text-align: left;
 }
 
@@ -258,7 +258,6 @@ button.btn:disabled {
   display: grid;
   align-content: start;
   gap: 0.55rem;
-  min-height: 230px;
   padding: 1.55rem 1.6rem;
   border-radius: 18px;
   background: var(--card);
@@ -267,6 +266,39 @@ button.btn:disabled {
   box-shadow: var(--shadow);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
+
+.resource-heading {
+  margin: 2.6rem 0 0;
+  font-family: var(--heading);
+  font-size: 1.95rem;
+  font-weight: 520;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.resource-banner {
+  grid-template-columns: 1fr auto;
+  column-gap: 2rem;
+  margin-top: 1.1rem;
+  text-align: left;
+}
+
+.resource-banner .resource-type,
+.resource-banner .resource-name,
+.resource-banner .resource-description { grid-column: 1; }
+
+.resource-banner .resource-action {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  margin-top: 0;
+}
+
+.resource-banner-feature { background: var(--bronze-deep); color: #fff; }
+
+.resource-banner-feature .resource-type,
+.resource-banner-feature .resource-description,
+.resource-banner-feature .resource-action { color: #fff; }
 
 .resource-card:hover {
   transform: translateY(-2px);
@@ -499,6 +531,14 @@ button.btn:disabled {
   .feature-grid,
   .resource-grid,
   .about-grid { grid-template-columns: 1fr; }
+
+  .resource-banner { grid-template-columns: 1fr; }
+
+  .resource-banner .resource-action {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0.25rem;
+  }
 
   .family { max-width: 520px; }
 
